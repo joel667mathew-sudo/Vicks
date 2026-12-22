@@ -1,0 +1,663 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meenutty's Love Adventure ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Trebuchet MS', sans-serif;
+  background: linear-gradient(135deg,#ffe0ef,#fff0f6,#ffd6e9);
+  color: #8b2454;
+  text-align: center;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: rgba(255,255,255,.92);
+  padding: 25px;
+  margin: 20px auto;
+  border-radius: 25px;
+  box-shadow: 0 8px 30px #d875a455;
+  animation: appear .5s ease;
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(15px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+h1 { color:#d63384; font-size:32px; }
+h2 { color:#c02670; }
+p { line-height:1.7; }
+
+button {
+  border: none;
+  background: #e83e8c;
+  color: white;
+  padding: 14px 18px;
+  border-radius: 14px;
+  margin: 7px 0;
+  width: 100%;
+  font-size: 16px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  background:#c02670;
+  transform:scale(1.02);
+}
+
+.option {
+  background:#fff0f6;
+  color:#a51c5b;
+  border:2px solid #f5b5d0;
+  text-align:left;
+}
+
+.option:hover { background:#ffd6e9; }
+
+.option:disabled {
+  opacity:1;
+  cursor:default;
+  transform:none;
+}
+
+.correct {
+  background:#c8f7d5 !important;
+  color:#176b36 !important;
+  border-color:#53ba75 !important;
+}
+
+.wrong {
+  background:#ffd1d1 !important;
+  color:#9d2020 !important;
+  border-color:#e77 !important;
+}
+
+.hidden { display:none; }
+
+.progress {
+  height:10px;
+  background:#f7d4e5;
+  border-radius:20px;
+  overflow:hidden;
+  margin:15px 0;
+}
+
+#bar {
+  height:100%;
+  width:0%;
+  background:#e83e8c;
+  transition:.3s;
+}
+
+.big {
+  font-size:45px;
+}
+
+.letter {
+  background:#fff8fb;
+  padding:22px;
+  border-radius:18px;
+  text-align:left;
+  line-height:1.9;
+  white-space:pre-line;
+}
+
+.heart {
+  font-size:30px;
+  animation:beat 1s infinite alternate;
+}
+
+@keyframes beat {
+  to {transform:scale(1.2)}
+}
+
+.footer {
+  font-size:13px;
+  color:#c05b89;
+  margin:25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- WELCOME SCREEN -->
+
+<section id="welcome" class="card">
+  <div class="big">👑💗</div>
+  <h1>MEENUTTY'S LOVE ADVENTURE</h1>
+  <h2>2 Years & 2 Months Anniversary</h2>
+
+  <p>23 October 2024 – 23 December 2026</p>
+
+  <div class="heart">💞</div>
+
+  <p>
+    Welcome my beautiful princess! 🥺
+    <br><br>
+    Your hubby has prepared a special challenge
+    just for you.
+    <br><br>
+    There are 15 questions about YOURSELF.
+    Let's see how well you really know yourself!
+  </p>
+
+  <h2>15 Questions | 15 Points</h2>
+
+  <button onclick="startGame()">START MY CHALLENGE 💗</button>
+</section>
+
+
+<!-- QUIZ SCREEN -->
+
+<section id="quiz" class="card hidden">
+
+  <h2>👸 Meenutty's Examination</h2>
+
+  <p id="counter">Question 1 of 15</p>
+
+  <div class="progress">
+    <div id="bar"></div>
+  </div>
+
+  <h2 id="question"></h2>
+
+  <div id="options"></div>
+
+  <p id="feedback"></p>
+
+  <button id="next" class="hidden" onclick="nextQuestion()">
+    NEXT QUESTION 💕
+  </button>
+
+</section>
+
+
+<!-- RESULT SCREEN -->
+
+<section id="result" class="card hidden">
+
+  <div class="big">🏆</div>
+
+  <h1>YOUR RESULT, PRINCESS!</h1>
+
+  <h1 id="score"></h1>
+
+  <h2 id="rank"></h2>
+
+  <p id="resultMessage"></p>
+
+  <div id="answerReview" class="letter"></div>
+
+  <button onclick="showAnniversary()">
+    CLAIM MY ANNIVERSARY SURPRISE 🎁
+  </button>
+
+</section>
+
+
+<!-- ANNIVERSARY SURPRISE -->
+
+<section id="anniversary" class="card hidden">
+
+  <div class="big">💐💍</div>
+
+  <h1>HAPPY ANNIVERSARY!</h1>
+
+  <h2>2 Years & 2 Months, My Meenutty ❤️</h2>
+
+  <p>
+    Two years and two months of our beautiful story.
+    <br><br>
+    From our first conversation to all the little
+    memories we have created, every moment
+    with you is precious to me.
+  </p>
+
+  <div class="heart">❤️</div>
+
+  <h2>My favourite girl. My forever person.</h2>
+
+  <p>
+    You are my happiness, my princess,
+    my favourite headache and my sweetest blessing.
+    🤭
+  </p>
+
+  <button onclick="showLetter()">
+    OPEN YOUR PERSONAL LOVE LETTER 💌
+  </button>
+
+</section>
+
+
+<!-- LOVE LETTER -->
+
+<section id="letter" class="card hidden">
+
+  <div class="big">💌</div>
+
+  <h1>To My Dearest Meenutty</h1>
+
+  <div class="letter">
+
+My beautiful Meenutty, my wifey ❤️
+
+Happy 2 years and 2 months, my love!
+
+First of all, I want to thank you.
+
+Thank you for choosing me.
+Thank you for accepting me as I am.
+Thank you for allowing me to become a part
+of your beautiful life.
+
+You have given me something that I cannot
+measure with money or words.
+
+You have given me happiness, love,
+countless smiles and a reason to look
+forward to tomorrow.
+
+Sometimes I wonder how lucky I am to have
+a girl like you.
+
+A girl who can make me smile even on
+my difficult days.
+
+A girl whose little messages can change
+my entire mood.
+
+A girl whom I can annoy endlessly
+and still love endlessly. 🤭
+
+I want to thank you for staying,
+for trusting me and for making our
+little world so beautiful.
+
+I know we aren't perfect.
+
+We might argue, misunderstand each other
+and have difficult days.
+
+But I don't want to give up on us.
+
+I want to grow with you, support your dreams,
+celebrate your achievements and be there
+whenever you need someone.
+
+I want to see you become that SSC CGL ASO,
+achieve your IFS dreams and become
+the happiest girl in the world.
+
+I'll always be proud of you, princess.
+
+And one day, I want to turn all our
+little dreams into memories.
+
+Our peaceful home, our silly conversations,
+our food dates, our hugs and our forever.
+
+Thank you for choosing me as your person.
+
+Thank you for giving such a beautiful
+meaning to my life.
+
+I don't just want another anniversary
+with you.
+
+I want thousands of them.
+
+I love you, my Meenutty.
+
+More than I can ever explain. 🥺❤️
+
+FOREVER YOUR HUBBY.
+
+  </div>
+
+  <button onclick="showFinal()">
+    ONE LAST SURPRISE, PRINCESS 🤭
+  </button>
+
+</section>
+
+
+<!-- FINAL SCREEN -->
+
+<section id="final" class="card hidden">
+
+  <div class="big">📞💗</div>
+
+  <h1>WAITTT, MY PRINCESS!</h1>
+
+  <h2>One final request from your hubby...</h2>
+
+  <p>
+    You've completed your challenge.
+    You've read your letter.
+    But your surprise isn't complete yet!
+  </p>
+
+  <div class="heart">💞</div>
+
+  <h1>CALL YOUR WIFEY! 🤭</h1>
+
+  <h2>📞 Your hubby is waiting!</h2>
+
+  <p>
+    Go give your hubby a sweet anniversary call.
+    Tell him how much you love him.
+    And don't forget to ask for your anniversary kiss! 😘
+  </p>
+
+  <h1>I LOVE YOU, MEENUTTY! ❤️</h1>
+
+  <p>
+    In every lifetime, in every version
+    of our story, I hope I find you again.
+  </p>
+
+  <div class="big">♾️💍</div>
+
+  <h2>Forever yours, Hubby.</h2>
+
+</section>
+
+<div class="footer">
+  Made with unlimited love for one special Meenutty ❤️
+</div>
+
+</div>
+
+
+<script>
+
+const questions = [
+
+{
+q:"1. What are Meenutty's favourite colours?",
+o:["Blue and black","Green or red","Pink and purple","White and yellow"],
+a:1
+},
+
+{
+q:"2. Which foods does Meenutty love the most?",
+o:["Pizza and burger","Dosa and idli","Momos and biriyani","Fried rice and noodles"],
+a:2
+},
+
+{
+q:"3. What is Meenutty's biggest personality trait?",
+o:["She is fearless 😎","She is always scared","She is very lazy","She is extremely shy"],
+a:0
+},
+
+{
+q:"4. What makes Meenutty happiest?",
+o:["Shopping","Sleeping","Watching movies","FOOD 🤭"],
+a:3
+},
+
+{
+q:"5. Which ice cream flavours are her favourites?",
+o:["Chocolate and vanilla","Butterscotch and pista","Strawberry and mango","Blackcurrant and Oreo"],
+a:1
+},
+
+{
+q:"6. Where does Meenutty dream of travelling?",
+o:["Goa","Manali","Meghalaya","Paris"],
+a:2
+},
+
+{
+q:"7. What is Meenutty's biggest fear or insecurity?",
+o:["Darkness","Losing her loved one","Heights","Spiders"],
+a:1
+},
+
+{
+q:"8. What is her favourite childhood memory?",
+o:["Playing with friends","Sleeping in her aunt's lap","Going to school","Watching cartoons"],
+a:1
+},
+
+{
+q:"9. Which outfit does Meenutty love?",
+o:["Saree","Kurti and leggings","Top and jeans","Long frock"],
+a:2
+},
+
+{
+q:"10. What does Meenutty prefer when she feels sad?",
+o:["Talking to everyone","Going shopping","Eating outside","Sitting alone"],
+a:3
+},
+
+{
+q:"11. What is her career dream?",
+o:["Doctor","SSC CGL ASO and IFS officer","Engineer","Businesswoman"],
+a:1
+},
+
+{
+q:"12. Which seasons does she prefer?",
+o:["Summer and winter","Winter only","Spring or rainy season","Autumn only"],
+a:2
+},
+
+{
+q:"13. What does hubby consider Meenutty's most beautiful physical feature?",
+o:["Her eyes only","Her smile only","Her hair only","Her whole body – a work of art 😌"],
+a:3
+},
+
+{
+q:"14. What is something Meenutty cannot live without?",
+o:["Manga","Instagram","Television","Shopping"],
+a:0
+},
+
+{
+q:"15. What is Meenutty's dream life?",
+o:["A luxurious life alone","A peaceful life with her hubby as her slave 😌","A life full of travelling","A busy celebrity life"],
+a:1
+}
+
+];
+
+let current = 0;
+let score = 0;
+let answers = [];
+
+function hideAll() {
+  ["welcome","quiz","result","anniversary","letter","final"]
+  .forEach(id => document.getElementById(id).classList.add("hidden"));
+}
+
+function startGame() {
+  current = 0;
+  score = 0;
+  answers = [];
+  hideAll();
+  document.getElementById("quiz").classList.remove("hidden");
+  showQuestion();
+}
+
+function showQuestion() {
+
+  const q = questions[current];
+
+  document.getElementById("counter").innerText =
+    `Question ${current+1} of 15`;
+
+  document.getElementById("bar").style.width =
+    `${(current/15)*100}%`;
+
+  document.getElementById("question").innerText = q.q;
+
+  document.getElementById("feedback").innerText = "";
+
+  document.getElementById("next").classList.add("hidden");
+
+  const options = document.getElementById("options");
+  options.innerHTML = "";
+
+  q.o.forEach((option,index) => {
+
+    const btn = document.createElement("button");
+
+    btn.className = "option";
+    btn.innerText = option;
+
+    btn.onclick = () => checkAnswer(index,btn);
+
+    options.appendChild(btn);
+
+  });
+
+}
+
+function checkAnswer(index,button) {
+
+  const q = questions[current];
+
+  const buttons = document.querySelectorAll(".option");
+
+  buttons.forEach(btn => btn.disabled = true);
+
+  if(index === q.a) {
+
+    score++;
+
+    button.classList.add("correct");
+
+    document.getElementById("feedback").innerText =
+      "CORRECT! 🥳 One point for you, princess! 💗";
+
+    answers.push(true);
+
+  } else {
+
+    button.classList.add("wrong");
+
+    buttons[q.a].classList.add("correct");
+
+    document.getElementById("feedback").innerText =
+      "Oopsie! Not quite! 🥺 Here's the correct answer.";
+
+    answers.push(false);
+
+  }
+
+  document.getElementById("next").classList.remove("hidden");
+
+}
+
+function nextQuestion() {
+
+  current++;
+
+  if(current < questions.length) {
+
+    showQuestion();
+
+  } else {
+
+    showResult();
+
+  }
+
+}
+
+function showResult() {
+
+  hideAll();
+
+  document.getElementById("result").classList.remove("hidden");
+
+  document.getElementById("score").innerText =
+    `${score} / 15`;
+
+  let rank;
+  let message;
+
+  if(score === 15) {
+    rank = "PERFECT MEENUTTY! 👑";
+    message = "You know yourself perfectly! Your hubby is so proud of you!";
+  }
+  else if(score >= 13) {
+    rank = "SELF-LOVE QUEEN! 💗";
+    message = "Almost perfect, princess! You know yourself beautifully!";
+  }
+  else if(score >= 10) {
+    rank = "MEENUTTY KNOWS MEENUTTY! 🌸";
+    message = "Amazing! Keep discovering yourself!";
+  }
+  else if(score >= 6) {
+    rank = "STILL DISCOVERING! 🥰";
+    message = "There's always something new to learn about yourself!";
+  }
+  else {
+    rank = "A NEW JOURNEY BEGINS! 🌱";
+    message = "It's okay, princess. Every day is a chance to know yourself better!";
+  }
+
+  document.getElementById("rank").innerText = rank;
+
+  document.getElementById("resultMessage").innerText = message;
+
+  let review = "<h3>YOUR ANSWER REPORT 💌</h3>";
+
+  questions.forEach((q,i) => {
+
+    review += `
+      <p>
+      ${i+1}. ${answers[i] ? "✅ Correct" : "❌ Incorrect"}
+      <br>
+      <small>Correct answer: ${q.o[q.a]}</small>
+      </p>
+    `;
+
+  });
+
+  document.getElementById("answerReview").innerHTML = review;
+
+}
+
+function showAnniversary() {
+  hideAll();
+  document.getElementById("anniversary").classList.remove("hidden");
+}
+
+function showLetter() {
+  hideAll();
+  document.getElementById("letter").classList.remove("hidden");
+}
+
+function showFinal() {
+  hideAll();
+  document.getElementById("final").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
